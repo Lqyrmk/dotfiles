@@ -1,0 +1,36 @@
+# =============================
+# PowerShell 7 自定义启动脚本
+# =============================
+
+$name = "PowerShell"
+# $raw = whoami
+# $username = $raw.Split('\')[-1]
+$username = $env:USERNAME
+
+# 显示欢迎信息
+# Write-Host "`n💻 Hi $username, ready to rock $name with oh-my-posh! 🚀" -ForegroundColor DarkBlue
+Write-Host "`n💻 Hi $username, ready to rock $name with Starship! 🚀" -ForegroundColor DarkBlue
+
+# 显示版本
+$ver = $PSVersionTable.PSVersion
+$edi = $PSVersionTable.PSEdition
+Write-Host "🔧 Current version: $name $ver $edi." -ForegroundColor Cyan
+
+# oh my posh
+# oh-my-posh init pwsh --config "$env:POSH_THEMES_PATH\atomic.omp.json" | Invoke-Expression
+
+# Starship
+Invoke-Expression (&starship init powershell)
+{{- if .proxyUrl }}
+
+# 代理
+$env:http_proxy = {{ .proxyUrl | quote }}
+$env:https_proxy = {{ .proxyUrl | quote }}
+{{- end }}
+
+# 最后提示
+Write-Host "😃 PowerShell profile loaded. ✅`n`n" -ForegroundColor Green
+
+
+# Command Alias
+# Set-Alias neofetch winfetch
