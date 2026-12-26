@@ -1,0 +1,261 @@
+{
+    "$help": "https://aka.ms/terminal-documentation",
+    "$schema": "https://aka.ms/terminal-profiles-schema",
+    "actions":
+    [
+        {
+            "command":
+            {
+                "action": "sendInput",
+                "input": "cd ..\r"
+            },
+            "id": "User.sendInput.9CC2D8C2",
+            "name": "return to parent directory"
+        },
+        {
+            "command":
+            {
+                "action": "copy",
+                "singleLine": false
+            },
+            "id": "User.copy.644BA8F2"
+        },
+        {
+            "command": "paste",
+            "id": "User.paste"
+        },
+        {
+            "command":
+            {
+                "action": "splitPane",
+                "split": "auto",
+                "splitMode": "duplicate"
+            },
+            "id": "User.splitPane.A6751878"
+        },
+        {
+            "command": "find",
+            "id": "User.find"
+        },
+        {
+            "command":
+            {
+                "action": "sendInput",
+                "input": "clear\r"
+            },
+            "id": "User.sendInput.7726603B",
+            "name": "clear terminal"
+        }
+    ],
+    "alwaysOnTop": false,
+    "alwaysShowNotificationIcon": false,
+    "copyFormatting": "none",
+    "copyOnSelect": false,
+    "defaultProfile": "{2b372ca1-1ee2-403d-a839-6d63077ad871}",
+    "keybindings":
+    [
+        {
+            "id": "User.sendInput.9CC2D8C2",
+            "keys": "ctrl+up"
+        },
+        {
+            "id": "User.sendInput.7726603B",
+            "keys": "alt+k"
+        },
+        {
+            "id": "User.splitPane.A6751878",
+            "keys": "alt+shift+d"
+        },
+        {
+            "id": "User.copy.644BA8F2",
+            "keys": "ctrl+c"
+        },
+        {
+            "id": "User.paste",
+            "keys": "ctrl+v"
+        },
+        {
+            "id": "User.find",
+            "keys": "ctrl+shift+f"
+        }
+    ],
+    "newTabMenu":
+    [
+        {
+            "type": "remainingProfiles"
+        }
+    ],
+    "profiles":
+    {
+        "defaults":
+        {
+            "backgroundImage": null,
+            "elevate": false,
+            "experimental.retroTerminalEffect": false,
+            "opacity": 70,
+            "useAcrylic": true
+        },
+        "list":
+        [
+            {
+                "colorScheme": "One Half Dark",
+                "commandline": "%SystemRoot%\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+                "cursorShape": "underscore",
+                "experimental.retroTerminalEffect": false,
+                "font":
+                {
+                    "cellHeight": "1.4",
+                    "face": "Maple Mono NF CN",
+                    "weight": "normal"
+                },
+                "guid": "{61c54bbd-c2c6-5271-96e7-009a87ff44bf}",
+                "hidden": false,
+                "name": "Windows PowerShell",
+                "opacity": 65,
+                "tabTitle": "Posh Shell \ud83d\ude80",
+                "useAcrylic": true
+            },
+            {
+                "colorScheme":
+                {
+                    "dark": "One Half Dark",
+                    "light": "One Half Light"
+                },
+                "commandline": "%SystemRoot%\\System32\\cmd.exe",
+                "font":
+                {
+                    "face": "Maple Mono NF CN"
+                },
+                "guid": "{0caa0dad-35be-5f56-a8ff-afceeeaa6101}",
+                "hidden": false,
+                "name": "\u547d\u4ee4\u63d0\u793a\u7b26"
+            },
+            {
+                "guid": "{b453ae62-4e3d-5e58-b989-0a998ec441b8}",
+                "hidden": false,
+                "name": "Azure Cloud Shell",
+                "source": "Windows.Terminal.Azure"
+            },
+            {
+                "colorScheme": "Campbell",
+                "font":
+                {
+                    "face": "Maple Mono NF CN"
+                },
+                "guid": "{2ece5bfe-50ed-5f3a-ab87-5cd4baafed2b}",
+                "hidden": false,
+                "name": "Git Bash",
+                "source": "Git"
+            },
+            {
+                "commandline": {{ .vimExe | toJson }},
+                "cursorShape": "filledBox",
+                "font":
+                {
+                    "face": "Maple Mono NF CN"
+                },
+                "guid": "{8f638694-4854-4ef9-a05a-818f2bb80c83}",
+                "hidden": false,
+                "icon": {{ .vimIcon | toJson }},
+                "name": "Vim"
+            },
+            {
+                "colorScheme": "Raspberry",
+                "cursorColor": "#FFFFFF",
+                "font":
+                {
+                    "face": "Cascadia Code"
+                },
+                "guid": "{7dbfa251-e195-51f5-bcb4-fe46765ee7a7}",
+                "hidden": false,
+                "name": "Ubuntu",
+                "padding": "5, 5, 5, 5",
+                "source": "Microsoft.WSL",
+                "suppressApplicationTitle": true,
+                "tabTitle": "Ubuntu"
+            },
+            {
+                "colorScheme": "One Half Dark",
+                "font":
+                {
+                    "face": "Maple Mono NF CN"
+                },
+                "guid": "{574e775e-4f2a-5b96-ac1e-a2962a402336}",
+                "hidden": false,
+                "name": "PowerShell",
+                "source": "Windows.Terminal.PowershellCore",
+                "tabTitle": "Posh Shell Core \ud83d\ude80"
+            },
+            {
+                "colorScheme": "Tango Dark",
+                "commandline": "nu.exe",
+                "font":
+                {
+                    "face": "Maple Mono NF CN"
+                },
+                "guid": "{2b372ca1-1ee2-403d-a839-6d63077ad871}",
+                "hidden": false,
+                "icon": "https://www.nushell.sh/icon.png",
+                "name": "Nu Shell",
+                "opacity": 60,
+                "useAcrylic": true
+            },
+            {
+                "antialiasingMode": "grayscale",
+                "bellStyle": "window",
+                "colorScheme": "One Half Dark",
+                "experimental.rainbowSuggestions": true,
+                "font":
+                {
+                    "face": "Maple Mono NF"
+                },
+                "guid": "{917e2c7f-fc8a-5184-8db5-52f9aef85b18}",
+                "hidden": false,
+                "name": "Fedora",
+                "source": "Microsoft.WSL"
+            },
+            {
+                "guid": "{fc43c5d1-9c47-52bc-8993-c5e9e6623b05}",
+                "hidden": false,
+                "name": "Developer Command Prompt for VS 2022",
+                "source": "Windows.Terminal.VisualStudio"
+            },
+            {
+                "guid": "{ffd784ae-55e1-5c2c-827d-459d3cce3abb}",
+                "hidden": false,
+                "name": "Developer PowerShell for VS 2022",
+                "source": "Windows.Terminal.VisualStudio"
+            }
+        ]
+    },
+    "schemes":
+    [
+        {
+            "background": "#3C0315",
+            "black": "#282A2E",
+            "blue": "#0170C5",
+            "brightBlack": "#676E7A",
+            "brightBlue": "#80C8FF",
+            "brightCyan": "#8ABEB7",
+            "brightGreen": "#B5D680",
+            "brightPurple": "#AC79BB",
+            "brightRed": "#BD6D85",
+            "brightWhite": "#FFFFFD",
+            "brightYellow": "#FFFD76",
+            "cursorColor": "#FFFFFF",
+            "cyan": "#3F8D83",
+            "foreground": "#FFFFFD",
+            "green": "#76AB23",
+            "name": "Raspberry",
+            "purple": "#7D498F",
+            "red": "#BD0940",
+            "selectionBackground": "#FFFFFF",
+            "white": "#FFFFFD",
+            "yellow": "#E0DE48"
+        }
+    ],
+    "tabWidthMode": "equal",
+    "theme": "dark",
+    "themes": [],
+    "useAcrylicInTabRow": true
+}
