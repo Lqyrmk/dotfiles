@@ -2,9 +2,10 @@
 
 Personal configuration managed with [chezmoi](https://www.chezmoi.io/).
 
-## Setup
+## New machine
 
-Install `git` and `chezmoi`, then:
+Install `git`, `chezmoi`, and the applications you want to configure (Nushell, PowerShell 7,
+WezTerm, Windows Terminal, VS Code, Vim), then clone the repository and initialize chezmoi:
 
 ```sh
 git clone <repo-url> ~/.local/share/chezmoi
@@ -15,8 +16,8 @@ chezmoi apply
 
 If the repository is cloned elsewhere, run `chezmoi --source <path> init` instead.
 
-`chezmoi init` creates `~/.config/chezmoi/chezmoi.toml` and prompts for the values used by the
-templates:
+`chezmoi init` creates `~/.config/chezmoi/chezmoi.toml`, stores `sourceDir`, and prompts for the
+values used by the templates:
 
 | Key | Used for | Default |
 |---|---|---|
@@ -26,7 +27,24 @@ templates:
 | `wslDistro` | WezTerm WSL shortcut | `Ubuntu` |
 | `proxyUrl` | PowerShell 7 profile | empty (proxy disabled) |
 
-To change them later, edit `[data]` in `~/.config/chezmoi/chezmoi.toml` and run `chezmoi apply`.
+The same local configuration can be created or edited by hand:
+
+```toml
+# ~/.config/chezmoi/chezmoi.toml
+sourceDir = "~/.local/share/chezmoi"
+
+[data]
+gitName = "Your Name"
+gitEmail = "you@example.com"
+vimExe = 'C:\Program Files\Vim\vim91\vim.exe'
+vimIcon = 'C:\Program Files\Vim\vim91\bitmaps\vim.ico'
+nodeDir = 'C:\Program Files\nodejs'
+wslDistro = "Ubuntu"
+proxyUrl = ""
+```
+
+To change these values later, edit `[data]` in `~/.config/chezmoi/chezmoi.toml` and run
+`chezmoi apply`.
 
 ## Layout
 
@@ -57,10 +75,13 @@ a Go template rendered by `chezmoi apply`. Files under `AppData/` map to `%APPDA
 ```sh
 chezmoi status
 chezmoi diff --no-pager
-chezmoi edit ~/.vimrc
-chezmoi add ~/.wezterm.lua
+chezmoi edit ~/.wezterm.lua
+chezmoi add ~/.config/starship.toml
 chezmoi apply
 ```
 
-Use `chezmoi edit` for templated targets. `chezmoi add` copies the rendered file into the source
-and would replace the template with literal values.
+Use `chezmoi edit` for templated targets. `chezmoi add` copies the rendered target into the source
+and replaces templates with literal values.
+
+Commit source changes with Git. On another machine, `chezmoi update` pulls the repository and
+applies the changes.
